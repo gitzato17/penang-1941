@@ -1,0 +1,1675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle of Penang 1941 | Historical Archive</title>
+
+<style>
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+:root {
+    --bg: #11140f;
+    --panel: #1b2118;
+    --panel2: #242c20;
+    --green: #75865b;
+    --gold: #c6a66b;
+    --cream: #e6dfcd;
+    --muted: #aaa997;
+    --border: #394332;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* =================================
+   2. NAVIGATION BAR
+================================= */
+
+.navbar {
+    height: 75px;
+    padding: 0 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #0b0e0a;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-family: Georgia, serif;
+    font-size: 20px;
+    color: var(--gold);
+    letter-spacing: 3px;
+}
+
+.logo span {
+    color: white;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links button {
+    background: transparent;
+    border: none;
+    color: #c4c4b8;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links button:hover,
+.nav-links button.active {
+    color: var(--gold);
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+}
+
+/* =================================
+   3. GENERAL PAGE SETTINGS
+================================= */
+
+.page {
+    display: none;
+    animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.section-title {
+    font-family: Georgia, serif;
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section-subtitle {
+    color: var(--muted);
+    margin-bottom: 35px;
+}
+
+/* =================================
+   4. HOMEPAGE HERO
+================================= */
+
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(8,12,8,0.98),
+            rgba(8,12,8,0.75),
+            rgba(8,12,8,0.35)
+        ),
+        linear-gradient(135deg, #303b29, #11140f);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::after {
+    content: "1941";
+    position: absolute;
+    right: 4%;
+    bottom: -60px;
+    font-size: clamp(130px, 24vw, 300px);
+    font-family: Georgia, serif;
+    color: rgba(255,255,255,0.035);
+    pointer-events: none;
+}
+
+.hero-content {
+    max-width: 700px;
+    position: relative;
+    z-index: 1;
+}
+
+.tag {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.08;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: #c4c5b8;
+    max-width: 560px;
+    margin-bottom: 30px;
+}
+
+.primary-btn {
+    background: var(--gold);
+    color: #11140f;
+    padding: 14px 24px;
+    border: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.primary-btn:hover {
+    background: #e0c38c;
+}
+
+.secondary-btn {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 13px 22px;
+    margin-left: 10px;
+}
+
+/* =================================
+   5. HOMEPAGE SHORTCUTS
+================================= */
+
+.shortcuts {
+    padding: 75px 0;
+}
+
+.shortcut-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.shortcut-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.shortcut-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+    background: var(--panel2);
+}
+
+.shortcut-number {
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.shortcut-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 15px 0 10px;
+}
+
+.shortcut-card p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.shortcut-arrow {
+    display: block;
+    margin-top: 20px;
+    color: var(--gold);
+}
+
+/* =================================
+   6. HOMEPAGE INTRODUCTION
+================================= */
+
+.intro {
+    padding: 70px 0;
+    background: #191e16;
+}
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.intro-image {
+    min-height: 300px;
+    background:
+        linear-gradient(135deg, #59694b, #222c20);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 28px;
+    text-align: center;
+    padding: 20px;
+}
+
+.intro-text p {
+    color: var(--muted);
+    margin-top: 18px;
+}
+
+/* =================================
+   7. INNER PAGE HEADER
+================================= */
+
+.page-header {
+    padding: 85px 0 55px;
+    background: linear-gradient(120deg, #293322, #11140f);
+    border-bottom: 1px solid var(--border);
+}
+
+.page-header h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(36px, 5vw, 55px);
+    margin: 10px 0;
+}
+
+.page-header p {
+    color: var(--muted);
+}
+
+/* =================================
+   8. CHRONOLOGY
+================================= */
+
+.timeline {
+    padding: 65px 0 90px;
+}
+
+.timeline-list {
+    border-left: 2px solid var(--green);
+    margin-left: 12px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 0 0 45px 35px;
+}
+
+.timeline-item::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: var(--gold);
+    border: 4px solid var(--bg);
+    border-radius: 50%;
+    position: absolute;
+    left: -9px;
+    top: 7px;
+}
+
+.timeline-date {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.timeline-item h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 8px 0;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    max-width: 750px;
+}
+
+/* =================================
+   9. IMPORTANT FIGURES
+================================= */
+
+.figures {
+    padding: 65px 0 90px;
+}
+
+.figure-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.figure-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow: hidden;
+}
+
+.figure-image {
+    height: 220px;
+    background: linear-gradient(135deg, #48543c, #20271d);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 45px;
+}
+
+.figure-info {
+    padding: 25px;
+}
+
+.figure-info h3 {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.figure-role {
+    color: var(--gold);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.figure-info p {
+    color: var(--muted);
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+/* =================================
+   10. OUTCOME PAGE
+================================= */
+
+.outcome {
+    padding: 65px 0 90px;
+}
+
+.outcome-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+    margin-bottom: 45px;
+}
+
+.info-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 30px;
+}
+
+.info-card h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.info-card p,
+.info-card li {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.info-card ul {
+    padding-left: 20px;
+}
+
+.result-banner {
+    background: #293322;
+    border-left: 4px solid var(--gold);
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+.result-banner h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 26px;
+}
+
+.result-banner p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+/* =================================
+   11. FOOTER
+================================= */
+
+footer {
+    padding: 35px 7%;
+    background: #090c08;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+footer h3 {
+    color: var(--gold);
+    font-family: Georgia, serif;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: #777c70;
+    font-size: 12px;
+    margin-top: 10px;
+}
+
+/* =================================
+   12. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 850px) {
+
+    .shortcut-grid,
+    .figure-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .intro-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        background: #0b0e0a;
+        flex-direction: column;
+        padding: 25px;
+        gap: 20px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .shortcut-grid,
+    .figure-grid,
+    .outcome-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 530px;
+        padding: 60px 7%;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .secondary-btn {
+        display: inline-block;
+        margin: 12px 0 0;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+}
+
+/* =================================
+   NEW: ILLUSTRATED TIMELINE
+================================= */
+
+.timeline-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.event-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: 0.4s;
+}
+
+.event-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--gold);
+}
+
+.event-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    filter: grayscale(65%) contrast(1.1);
+    transition: 0.5s;
+}
+
+.event-card:hover img {
+    filter: grayscale(0%);
+    transform: scale(1.03);
+}
+
+.event-content {
+    padding: 25px;
+}
+
+.event-content .timeline-date {
+    color: var(--gold);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.event-content h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.event-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.image-caption {
+    font-size: 11px;
+    color: #aaa;
+    padding: 8px 12px;
+    background: #10140e;
+}
+
+/* =================================
+   NEW: FIGURE PORTRAITS
+================================= */
+
+.figure-card img {
+    display: block;
+    width: 100%;
+    height: 300px;
+    object-fit: contain;
+    object-position: center;
+    padding: 12px;
+    background: #171d15;
+    filter: grayscale(100%);
+    transition: 0.4s;
+}
+
+.figure-card:hover img {
+    filter: grayscale(0%);
+}
+
+.figure-card {
+    transition: 0.4s;
+}
+
+.figure-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+/* =================================
+   NEW: OUTCOME GRAPHICS
+================================= */
+
+.outcome-visual {
+    background: #1b2118;
+    border: 1px solid var(--border);
+    padding: 35px;
+    margin: 35px 0 50px;
+}
+
+.outcome-visual h3 {
+    font-family: Georgia, serif;
+    color: var(--gold);
+    font-size: 25px;
+    margin-bottom: 25px;
+}
+
+.flow-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.flow-node {
+    background: #293322;
+    border: 1px solid var(--green);
+    padding: 20px;
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+}
+
+.flow-node strong {
+    display: block;
+    color: var(--gold);
+    margin-bottom: 8px;
+}
+
+.flow-node span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.flow-arrow {
+    color: var(--gold);
+    font-size: 25px;
+    animation: pulseArrow 1.5s infinite;
+}
+
+@keyframes pulseArrow {
+    0%, 100% { opacity: 0.4; transform: translateX(0); }
+    50% { opacity: 1; transform: translateX(5px); }
+}
+
+/* =================================
+   NEW: FACTOR IMPACT GRAPH
+================================= */
+
+.factor-chart {
+    margin-top: 25px;
+}
+
+.factor-row {
+    margin-bottom: 25px;
+}
+
+.factor-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 9px;
+    font-size: 13px;
+}
+
+.factor-label span:last-child {
+    color: var(--gold);
+}
+
+.factor-track {
+    width: 100%;
+    height: 12px;
+    background: #343b2e;
+    overflow: hidden;
+}
+
+.factor-fill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #66794d, #c6a66b);
+    transition: width 1.5s ease;
+}
+
+.factor-fill.animated {
+    width: var(--bar-width);
+}
+
+/* =================================
+   NEW: REVEAL ANIMATION
+================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease,
+                transform 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .timeline-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .flow-diagram {
+        flex-direction: column;
+    }
+
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+
+    .outcome-visual {
+        padding: 20px;
+    }
+}
+
+
+/* CHRONOLOGY: real archival photographs */
+.timeline-intro {
+    color: var(--muted);
+    max-width: 780px;
+    margin-bottom: 28px;
+}
+.event-art {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    background: #171a13;
+    border-bottom: 1px solid var(--border);
+}
+.event-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: sepia(18%) contrast(1.04) brightness(.88);
+    transition: transform .6s ease, filter .6s ease;
+}
+.event-card:hover .event-art img {
+    transform: scale(1.045);
+    filter: sepia(8%) contrast(1.08) brightness(.98);
+}
+.event-art::after {
+    content: "";
+    position: absolute;
+    inset: 45% 0 0;
+    background: linear-gradient(transparent, rgba(8,10,7,.68));
+    pointer-events: none;
+}
+.event-art .art-label {
+    position: absolute;
+    z-index: 1;
+    left: 18px;
+    bottom: 14px;
+    color: #f1d28c;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 5px #000;
+}
+.event-photo-credit {
+    display: block;
+    margin-top: 8px;
+    color: #9d9b8e;
+    font-size: 10px;
+    line-height: 1.4;
+}
+.event-photo-credit a { color: #c8ad70; text-decoration: underline; }
+.event-content {
+    padding: 24px;
+}
+.event-content .timeline-date {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.7px;
+}
+.event-content h3 {
+    font-family: Georgia, serif;
+    font-size: 22px;
+    margin: 10px 0;
+}
+.event-content p {
+    color: var(--muted);
+    font-size: 14px;
+}
+.event-note {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    color: #b7b8a9;
+    font-size: 12px;
+}
+.event-context {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 5px 9px;
+    border: 1px solid var(--border);
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+@media (max-width: 600px) {
+    .event-art { height: 190px; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =================================
+     NAVIGATION
+================================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        PENANG <span>1941</span>
+    </div>
+
+    <button class="menu-toggle" onclick="toggleMenu()">
+        MENU ☰
+    </button>
+
+    <nav>
+        <ul class="nav-links" id="navLinks">
+            <li><button class="active" onclick="showPage('home',this)">HOME</button></li>
+            <li><button onclick="showPage('chronology',this)">CHRONOLOGY</button></li>
+            <li><button onclick="showPage('figures',this)">IMPORTANT FIGURES</button></li>
+            <li><button onclick="showPage('outcome',this)">OUTCOMES</button></li>
+        </ul>
+    </nav>
+
+</header>
+
+
+<!-- =================================
+     PAGE 1: HOMEPAGE
+================================= -->
+
+<main>
+
+<section class="page active" id="home">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="tag">HISTORICAL MILITARY ARCHIVE • 1941</div>
+
+            <h1>
+                THE FALL OF<br>
+                <span>PENANG</span>
+            </h1>
+
+            <p>
+                Discover the historical events surrounding
+                the Japanese attacks, British withdrawal,
+                and the beginning of Japanese occupation
+                in Penang during World War II.
+            </p>
+
+            <button class="primary-btn"
+                onclick="showPage('chronology')">
+                EXPLORE THE HISTORY →
+            </button>
+
+            <button class="secondary-btn"
+                onclick="showPage('outcome')">
+                VIEW OUTCOMES
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- SHORTCUTS -->
+
+    <section class="shortcuts">
+
+        <div class="container">
+
+            <div class="tag">ARCHIVE DIRECTORY</div>
+
+            <h2 class="section-title">Explore The Archive</h2>
+
+            <p class="section-subtitle">
+                Navigate through the major historical aspects
+                of the Penang campaign in 1941.
+            </p>
+
+            <div class="shortcut-grid">
+
+                <div class="shortcut-card"
+                    onclick="showPage('chronology')">
+
+                    <div class="shortcut-number">01 / HISTORY</div>
+
+                    <h3>Chronology</h3>
+
+                    <p>
+                        Explore the important dates and events
+                        leading to the fall of Penang.
+                    </p>
+
+                    <span class="shortcut-arrow">EXPLORE →</span>
+
+                </div>
+
+
+                <div class="shortcut-card"
+                    onclick="showPage('figures')">
+
+                    <div class="shortcut-number">02 / PEOPLE</div>
+
+                    <h3>Important Figures</h3>
+
+                    <p>
+                        Discover the military commanders
+                        and important personalities involved.
+                    </p>
+
+                    <span class="shortcut-arrow">EXPLORE →</span>
+
+                </div>
+
+
+                <div class="shortcut-card"
+                    onclick="showPage('outcome')">
+
+                    <div class="shortcut-number">03 / ANALYSIS</div>
+
+                    <h3>War Outcomes</h3>
+
+                    <p>
+                        Understand the causes, results,
+                        and long-term effects of the conflict.
+                    </p>
+
+                    <span class="shortcut-arrow">EXPLORE →</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="intro">
+
+        <div class="container intro-grid">
+
+            <div class="intro-image">
+                PENANG<br>HISTORICAL ARCHIVE
+            </div>
+
+            <div class="intro-text">
+
+                <div class="tag">BACKGROUND INFORMATION</div>
+
+                <h2 class="section-title">
+                    A Turning Point in Penang's History
+                </h2>
+
+                <p>
+                    In December 1941, Japanese forces began
+                    their military campaign in Malaya.
+                    Penang experienced Japanese air attacks,
+                    British military withdrawal, and eventually
+                    Japanese occupation.
+                </p>
+
+                <p>
+                    These events marked a significant turning
+                    point in the history of Penang and its
+                    local population during World War II.
+                </p>
+
+                <br>
+
+                <button class="primary-btn"
+                    onclick="showPage('chronology')">
+                    READ THE CHRONOLOGY
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- =================================
+     PAGE 2: CHRONOLOGY
+================================= -->
+
+<section class="page" id="chronology">
+
+    <div class="page-header">
+
+        <div class="container">
+
+            <div class="tag">01 / HISTORICAL RECORD</div>
+
+            <h1>Chronology of Events</h1>
+
+            <p>
+                A timeline of the Japanese campaign
+                and the fall of Penang in December 1941.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="timeline">
+
+        <div class="container">
+
+                        <p class="timeline-intro">
+                Follow the key events that affected Penang during the opening
+                weeks of the Japanese invasion of Malaya in December 1941.
+                One wider Malayan Campaign event is included for historical context.
+            </p>
+
+            <div class="timeline-gallery">
+
+                <article class="event-card reveal">
+                    <div class="event-art">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a3/IJA_5th_division%2C_landing_on_Malayan_beach-2%2C_December_1941.jpg"
+                             alt="Japanese Imperial Army soldiers landing on a beach in Malaya, December 1941" loading="lazy">
+                        <span class="art-label">INVASION OF MALAYA</span>
+                    </div>
+                    <div class="event-content">
+                        <div class="timeline-date">8 DECEMBER 1941</div>
+                        <h3>Japanese Invasion Begins</h3>
+                        <p>Japanese forces launched their invasion of British Malaya. Penang came under air attack as the campaign rapidly spread south.</p>
+                        <span class="event-context">MALAYA & PENANG</span>
+                        <small class="event-photo-credit">Photograph: Japanese 5th Division landing in Malaya, December 1941. <a href="https://commons.wikimedia.org/wiki/File:IJA_5th_division,_landing_on_Malayan_beach-2,_December_1941.jpg" target="_blank" rel="noopener">Image source</a>.</small>
+                    </div>
+                </article>
+
+                <article class="event-card reveal">
+                    <div class="event-art">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Japanese_bombing_of_Penang.jpg"
+                             alt="Archival aerial photograph associated with the Japanese bombing of Penang on 11 December 1941" loading="lazy">
+                        <span class="art-label">AIR RAID ON PENANG</span>
+                    </div>
+                    <div class="event-content">
+                        <div class="timeline-date">11 DECEMBER 1941</div>
+                        <h3>Bombing of George Town</h3>
+                        <p>Japanese aircraft bombed George Town, causing destruction, civilian casualties and fear among the local population.</p>
+                        <span class="event-context">PENANG</span>
+                        <small class="event-photo-credit">Photograph: Japanese bombing of Penang, 11 December 1941. <a href="https://commons.wikimedia.org/wiki/File:Japanese_bombing_of_Penang.jpg" target="_blank" rel="noopener">Image source</a>.</small>
+                    </div>
+                </article>
+
+                <article class="event-card reveal">
+                    <div class="event-art">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/9/97/Residents_of_Penang_at_Ipoh_Station%2C_Perak_having_refreshments_from_local_residents%2C_WWII_%2823916855204%29.jpg"
+                             alt="Penang refugees at Ipoh railway station during the Second World War" loading="lazy">
+                        <span class="art-label">REFUGEES FROM PENANG</span>
+                    </div>
+                    <div class="event-content">
+                        <div class="timeline-date">16–17 DECEMBER 1941</div>
+                        <h3>British Evacuation</h3>
+                        <p>British military and administrative personnel withdrew from Penang. Many residents also fled, with refugees travelling south through Malaya.</p>
+                        <span class="event-context">PENANG EVACUATION</span>
+                        <small class="event-photo-credit">Photograph: Refugees from Penang at Ipoh Station, on their way to Singapore. National Museum of the U.S. Navy. <a href="https://commons.wikimedia.org/wiki/File:Residents_of_Penang_at_Ipoh_Station,_Perak_having_refreshments_from_local_residents,_WWII_(23916855204).jpg" target="_blank" rel="noopener">Image source</a>.</small>
+                    </div>
+                </article>
+
+                <article class="event-card reveal">
+                    <div class="event-art">
+                        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Japanese_troops_mopping_up_in_Kuala_Lumpur.jpg/1280px-Japanese_troops_mopping_up_in_Kuala_Lumpur.jpg"
+                             alt="Japanese troops in Kuala Lumpur during their advance through Malaya in January 1942" loading="lazy">
+                        <span class="art-label">JAPANESE OCCUPATION IN MALAYA</span>
+                    </div>
+                    <div class="event-content">
+                        <div class="timeline-date">19 DECEMBER 1941</div>
+                        <h3>Japanese Occupation of Penang</h3>
+                        <p>After the British withdrawal, Japanese forces took control of Penang. The island entered a period of Japanese military occupation.</p>
+                        <span class="event-context">PENANG</span>
+                        <small class="event-photo-credit">Photograph: Japanese troops in Kuala Lumpur during their advance through Malaya, January 1942. This is wider campaign context, not Penang itself. <a href="https://commons.wikimedia.org/wiki/File:Japanese_troops_mopping_up_in_Kuala_Lumpur.jpg" target="_blank" rel="noopener">Image source</a>.</small>
+                    </div>
+                </article>
+
+                <article class="event-card reveal">
+                    <div class="event-art">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/72/Aftermath_of_the_bombing_of_Penang%2C_1942_04.jpg"
+                             alt="Ruins in George Town after Japanese bombing in December 1941" loading="lazy">
+                        <span class="art-label">AFTERMATH OF THE BOMBING</span>
+                    </div>
+                    <div class="event-content">
+                        <div class="timeline-date">1942–1945</div>
+                        <h3>Life Under Japanese Rule</h3>
+                        <p>Penang endured shortages, fear, forced labour and wartime hardship under Japanese rule until the end of the occupation in 1945.</p>
+                        <span class="event-context">JAPANESE OCCUPATION</span>
+                        <small class="event-photo-credit">Photograph: Ruins of George Town following the December 1941 bombing; photographed in February 1942 by James Tait. <a href="https://commons.wikimedia.org/wiki/File:Aftermath_of_the_bombing_of_Penang,_1942_04.jpg" target="_blank" rel="noopener">Image source</a>.</small>
+                    </div>
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- =================================
+     PAGE 3: IMPORTANT FIGURES
+================================= -->
+
+<section class="page" id="figures">
+
+    <div class="page-header">
+
+        <div class="container">
+
+            <div class="tag">02 / HISTORICAL PERSONALITIES</div>
+
+            <h1>Important Figures</h1>
+
+            <p>
+                Military commanders and historical personalities
+                connected to the Malayan campaign.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="figures">
+
+        <div class="container">
+
+            <div class="figure-grid">
+
+
+                <article class="figure-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Yamashita.jpg"
+                        alt="Portrait of General Tomoyuki Yamashita, commander of the Japanese 25th Army"
+                        loading="lazy">
+                    <div class="image-caption">
+                        Portrait of Tomoyuki Yamashita, c. 1941. 
+                        <a href="https://commons.wikimedia.org/wiki/File:Yamashita.jpg" target="_blank" rel="noopener">Image source</a>.
+                    </div>
+
+                    <div class="figure-info">
+
+                        <div class="figure-role">
+                            Japanese Military Commander
+                        </div>
+
+                        <h3>Tomoyuki Yamashita</h3>
+
+                        <p>
+                            Commander of the Japanese 25th Army
+                            during the Malayan campaign.
+                            His forces advanced through Malaya
+                            and eventually captured Singapore.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="figure-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Arthur_Percival.jpg"
+                        alt="Portrait of Lieutenant-General Arthur Percival, commander of British forces in Malaya"
+                        loading="lazy">
+                    <div class="image-caption">
+                        Lieutenant-General Arthur Percival, December 1941. Imperial War Museums collection.
+                        <a href="https://commons.wikimedia.org/wiki/File:Arthur_Percival.jpg" target="_blank" rel="noopener">Image source</a>.
+                    </div>
+
+                    <div class="figure-info">
+
+                        <div class="figure-role">
+                            British Military Commander
+                        </div>
+
+                        <h3>Arthur Percival</h3>
+
+                        <p>
+                            General Officer Commanding Malaya.
+                            He was responsible for the defence
+                            of Malaya during the Japanese invasion.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+                <article class="figure-card">
+
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/H.R.M._Brooke_-_Popham_LCCN2014718870.jpg"
+                        alt="Archival portrait of Air Chief Marshal Sir Robert Brooke-Popham"
+                        loading="lazy">
+                    <div class="image-caption">
+                        Archival portrait of Sir Robert Brooke-Popham.
+                        <a href="https://commons.wikimedia.org/wiki/Category:Robert_Brooke-Popham" target="_blank" rel="noopener">Image source and collection</a>.
+                    </div>
+
+                    <div class="figure-info">
+
+                        <div class="figure-role">
+                            British Far East Commander
+                        </div>
+
+                        <h3>Robert Brooke-Popham</h3>
+
+                        <p>
+                            British Commander-in-Chief
+                            Far East during the early stages
+                            of the Japanese campaign.
+                        </p>
+
+                    </div>
+
+                </article>
+
+
+            </div>
+
+            <br><br>
+
+            <p class="section-subtitle">
+                Note: These personalities are associated with
+                the wider Malayan campaign. Their roles should
+                not be mistaken for direct command of every
+                operation conducted specifically in Penang.
+            </p>
+
+        </div>
+
+    </section>
+
+</section>
+
+
+<!-- =================================
+     PAGE 4: OUTCOMES
+================================= -->
+
+<section class="page" id="outcome">
+
+    <div class="page-header">
+
+        <div class="container">
+
+            <div class="tag">03 / HISTORICAL ANALYSIS</div>
+
+            <h1>Outcomes & Consequences</h1>
+
+            <p>
+                Understanding the factors, results,
+                and historical impact of the fall of Penang.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <section class="outcome">
+
+        <div class="container">
+
+
+            <!-- RESULT -->
+
+            <div class="result-banner">
+
+                <div class="tag">FINAL RESULT</div>
+
+                <h3>Japanese Military Victory</h3>
+
+                <p>
+                    Japanese forces gained control of Penang
+                    in December 1941 after British forces
+                    withdrew from the island.
+                </p>
+
+            </div>
+
+
+            <!-- FACTORS -->
+
+            <h2 class="section-title">Factors Behind the Fall</h2>
+
+            <p class="section-subtitle">
+                Several military and strategic factors
+                contributed to the British withdrawal.
+            </p>
+
+            <div class="outcome-grid">
+
+                <div class="info-card">
+
+                    <h3>01. Japanese Military Superiority</h3>
+
+                    <p>
+                        Japanese forces achieved air superiority
+                        in important areas and maintained
+                        momentum throughout the Malayan campaign.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>02. Weak British Defence</h3>
+
+                    <p>
+                        British defensive resources were
+                        insufficient to effectively protect
+                        every strategic position in northern Malaya.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>03. Strategic Withdrawal</h3>
+
+                    <p>
+                        The rapid Japanese advance threatened
+                        British positions on the mainland,
+                        making the defence of Penang increasingly
+                        difficult.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>04. Air Attack and Communication</h3>
+
+                    <p>
+                        Japanese air attacks disrupted
+                        infrastructure, civilian life,
+                        and the defensive situation in Penang.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- WINNER AND LOSER -->
+
+            <h2 class="section-title">Winning & Losing Sides</h2>
+
+            <br>
+
+            <div class="outcome-grid">
+
+                <div class="info-card">
+
+                    <h3>Winning Side: Japan</h3>
+
+                    <p>
+                        Japanese forces successfully gained
+                        control of Penang and expanded their
+                        occupation across Malaya.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>Losing Side: British Administration</h3>
+
+                    <p>
+                        British colonial and military authority
+                        in Penang collapsed during the Japanese
+                        advance and withdrawal.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- IMPACT TODAY -->
+
+            <h2 class="section-title">Impact on Penang Today</h2>
+
+            <p class="section-subtitle">
+                The legacy of the war continues to influence
+                Penang's historical identity.
+            </p>
+
+            <div class="outcome-grid">
+
+                <div class="info-card">
+
+                    <h3>Historical Heritage</h3>
+
+                    <p>
+                        War-related locations, memorials,
+                        and preserved sites help present
+                        Penang's wartime history to future generations.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>Collective Memory</h3>
+
+                    <p>
+                        The experiences of civilians during
+                        the Japanese occupation remain part
+                        of Penang's historical memory.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>Historical Education</h3>
+
+                    <p>
+                        The events provide lessons about
+                        colonial defence, military strategy,
+                        and the consequences of war.
+                    </p>
+
+                </div>
+
+
+                <div class="info-card">
+
+                    <h3>War Tourism</h3>
+
+                    <p>
+                        Historical locations such as the
+                        Penang War Museum preserve and
+                        communicate the wartime past.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+
+</main>
+
+
+<!-- =================================
+     FOOTER
+================================= -->
+
+<footer>
+
+    <h3>PENANG 1941</h3>
+
+    <p>
+        A Historical Archive of World War II in Penang
+    </p>
+
+    <p>
+        Educational Website Project | 2026
+    </p>
+
+</footer>
+
+
+<!-- =================================
+     JAVASCRIPT
+================================= -->
+
+<script>
+
+function showPage(pageId, clickedButton) {
+
+    // Hide all pages
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(page => {
+        page.classList.remove("active");
+    });
+
+    // Show selected page
+    const selectedPage = document.getElementById(pageId);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    // Update navigation active state
+    const buttons = document.querySelectorAll(".nav-links button");
+
+    buttons.forEach(button => {
+        button.classList.remove("active");
+    });
+
+    // Find correct navigation button
+    if (clickedButton) {
+        clickedButton.classList.add("active");
+    } else {
+        buttons.forEach(button => {
+            if (button.textContent.toLowerCase().replace(" ", "") === pageId) {
+                button.classList.add("active");
+            }
+        });
+    }
+
+    // Close mobile menu
+    document.getElementById("navLinks").classList.remove("show");
+
+    initialiseRevealAnimations();
+
+    // Return to top
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+function initialiseRevealAnimations() {
+    const items = document.querySelectorAll(".page.active .reveal");
+    if (!("IntersectionObserver" in window)) {
+        items.forEach(item => item.classList.add("visible"));
+        return;
+    }
+
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                currentObserver.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    items.forEach(item => observer.observe(item));
+}
+
+function toggleMenu() {
+
+    const nav = document.getElementById("navLinks");
+
+    nav.classList.toggle("show");
+
+}
+
+
+window.addEventListener("load", initialiseRevealAnimations);
+</script>
+
+</body>
+</html>
